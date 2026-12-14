@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Vibe Notes</title>
+    <link>https://winsoftlabs30.github.io/vibe-notes/</link>
+    <description>Plain-words tutorials on vibe coding: working with AI coding agents, MCP, costs, prompt fixes, and the mistakes I make so you don't have to.</description>
+    <language>en</language>
+    <item>
+      <title>What vibe coding actually is (and what it isn't)</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/what-is-vibe-coding.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/what-is-vibe-coding.html</guid>
+      <description>You don't write code, you review it. Where that line sits, and why crossing it costs money.</description>
+      <pubDate>Mon, 08 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MCP explained like USB ports</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/mcp-explained.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/mcp-explained.html</guid>
+      <description>Why every AI tool suddenly has a list of "MCP servers" — and which ones are worth connecting.</description>
+      <pubDate>Mon, 08 Dec 2026 09:05:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One task per session</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/one-task-per-session.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/one-task-per-session.html</guid>
+      <description>Why fresh chats beat marathons — for quality and for your bill.</description>
+      <pubDate>Mon, 08 Dec 2026 09:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Verification beats review: tests as receipts</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/verification-beats-review.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/verification-beats-review.html</guid>
+      <description>Never accept "done" — accept proof. The receipt hierarchy, from worthless to bulletproof.</description>
+      <pubDate>Mon, 08 Dec 2026 09:15:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>AGENTS.md: teach your agent once, save it forever</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/agents-md.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/agents-md.html</guid>
+      <description>The sticky note that makes every new session start smart — rules, facts, dated decisions.</description>
+      <pubDate>Mon, 08 Dec 2026 09:20:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Why long AI sessions get expensive</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/token-costs-explained.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/token-costs-explained.html</guid>
+      <description>Tokens, the replay bill, and cache — AI pricing in plain words, with the fixes.</description>
+      <pubDate>Mon, 08 Dec 2026 09:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Prompt Doctor: fix the prompt before you send it</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/prompt-doctor.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/prompt-doctor.html</guid>
+      <description>Most bad answers are bad prompts in disguise. The 5-point checklist + a free tool.</description>
+      <pubDate>Mon, 08 Dec 2026 09:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Making agents work while you sleep</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/agents-while-you-sleep.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/agents-while-you-sleep.html</guid>
+      <description>Watchers, schedules, digests — unattended work that doesn't turn into noise or damage.</description>
+      <pubDate>Mon, 08 Dec 2026 09:35:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Case study: the vanishing taskbar icons</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/debugging-with-agents.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/debugging-with-agents.html</guid>
+      <description>A real Windows bug, hunted down with three AI agents over a week. What worked, what wasted my time.</description>
+      <pubDate>Mon, 08 Dec 2026 09:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The 21-shop street: my plan to make money with agents</title>
+      <link>https://winsoftlabs30.github.io/vibe-notes/articles/twenty-one-shops.html</link>
+      <guid>https://winsoftlabs30.github.io/vibe-notes/articles/twenty-one-shops.html</guid>
+      <description>The whole portfolio, explained — skills, tools, subscriptions, services, and the honest math.</description>
+      <pubDate>Mon, 08 Dec 2026 09:45:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

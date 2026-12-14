@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One task per session — Vibe Notes</title>
+<meta name="description" content="Long AI chat sessions drift and start inventing memory. Why fresh sessions produce better work than marathon ones.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>One task per session</h1>
+  <p class="meta">2026-12-08 · beginner</p>
+
+  <p>The most underrated habit in vibe coding costs nothing: <strong>start a new chat
+  for each new task.</strong> Not each day, not each project — each task.</p>
+
+  <h2>Why long sessions drift</h2>
+  <p>A chat session is the agent's short-term memory. Everything said stays in it —
+  including your abandoned first attempt, the wrong file path you corrected, the bug
+  that turned out to be nothing. By hour two, the agent is reasoning on top of a
+  landfill. It starts confidently referencing "the approach we discussed" that never
+  worked, or re-fixing problems you already solved in a different session.</p>
+
+  <p>Think of it like a whiteboard. Leave every meeting's scribbles on it for a week
+  and you'll draw the new org chart on top of the old one.</p>
+
+  <h2>The cost is also literal</h2>
+  <p>Long sessions are expensive in a second way: most AI pricing charges for
+  re-reading the conversation on every message. A marathon chat re-pays for its whole
+  history each turn — the bill grows even when you're only asking one small question.
+  Ten short sessions cost less than one long one that covers the same work. The
+  garbage collector inside the model never sleeps; don't pay its overtime.</p>
+
+  <h2>What a good session looks like</h2>
+  <pre><code>Task: "Make the export button also offer CSV."
+Context: the two files it needs (or let it find them)
+Done: it reports what changed + runs the check
+Then: new session for the next task</code></pre>
+
+  <p>Short, supplied with what it needs, finished with a receipt. If a task is too
+  big for one session, that's not a session problem — it's a sign to split the task.</p>
+
+  <h2>"But it loses context!"</h2>
+  <p>Yes — on purpose. The fix isn't marathon chats, it's <strong>writing things
+  down outside the chat</strong>: a notes file per project (mine is called AGENTS.md
+  — next article) that every fresh session reads first. Memory belongs in files,
+  not in the scrollback.</p>
+
+  <div class="cta">
+    Next: <a href="agents-md.html">AGENTS.md — teach your agent once, save it forever</a>,
+    the file that makes every fresh session start smart.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

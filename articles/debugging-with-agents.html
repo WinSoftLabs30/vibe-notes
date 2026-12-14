@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: the vanishing taskbar icons — Vibe Notes</title>
+<meta name="description" content="A real Windows bug — taskbar icons going blank — hunted down with AI agents over a week. The full story of what worked and what wasted time.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Case study: the vanishing taskbar icons</h1>
+  <p class="meta">2026-12-08 · intermediate · true story</p>
+
+  <p>This is what vibe coding looks like when the bug isn't in <em>your</em> code —
+  it's in the operating system. For about a week, taskbar icons on my Windows machine
+  went blank. Not gone: <strong>blank but clickable</strong>. Hover them and you got
+  a tooltip. Click them and Chrome opened fine. The picture was just... missing.</p>
+
+  <h2>Round one: guess (wrong)</h2>
+  <p>I did what everyone does first — restarted Explorer, rebuilt the icon cache.
+  Fixed it for a day, then the blanks came back. The icon cache backup I made was
+  122&nbsp;MB, which should have been clue number one that this wasn't about the
+  cache.</p>
+
+  <p>Lesson: <strong>a fix that doesn't survive a reboot isn't a fix, it's a
+  coincidence.</strong></p>
+
+  <h2>Round two: measure (right)</h2>
+  <p>Second attempt, different strategy: stop guessing, start recording. I had an
+  agent write a watcher script — a small PowerShell program that took a photo of the
+  taskbar every two seconds and logged <em>only when something changed</em>. Not a
+  flood of data: just the transitions.</p>
+
+  <pre><code>every 2s:
+  read taskbar buttons
+  if state changed -> log one line</code></pre>
+
+  <p>That log turned a ghost story into a timeline. And the timeline showed the
+  blanks appearing <strong>in the same seconds a video was playing on another
+  monitor</strong>. Repeatedly. The taskbar's background colour was literally
+  tracking the video's scene colours.</p>
+
+  <h2>The mechanism (finally)</h2>
+  <p>Two separate culprits, which is why one fix never worked:</p>
+
+  <p><strong>1. Transparency effects.</strong> The taskbar was using acrylic
+  translucency — it samples what's behind it. A full-screen video behind a
+  translucent bar meant the bar's backdrop, and apparently its paint job, went
+  along for the ride. Turning transparency off (one registry value) stopped the
+  vanishings.</p>
+
+  <p><strong>2. Unregistered app identities.</strong> Some blanks had a second
+  cause: browsers mint a fresh internal ID for each profile window, and nothing
+  registers it with the shell — so the taskbar button exists but has no icon to
+  draw. The fix there was a script that writes Start Menu shortcuts declaring
+  those IDs with the right icons. Undo is just deleting the folder.</p>
+
+  <h2>What the agents actually did</h2>
+  <p>Honest accounting, because that's the point of the case study:</p>
+
+  <ul>
+    <li><strong>Great at:</strong> writing the watcher tool, correlating the log
+    against what happened on screen, drafting the registry fix, writing the
+    undo instructions.</li>
+    <li><strong>Useless at:</strong> the first round of "have you tried restarting"
+    suggestions. The model's training data is full of forum posts about icon
+    caches, and it happily recited them with total confidence.</li>
+    <li><strong>The human's job:</strong> noticing "it happened during the video
+    again" — a pattern no tool was watching for until I made one watch for it.</li>
+  </ul>
+
+  <h2>The transferable part</h2>
+  <p>You can forget the taskbar details. The method is what you take with you:</p>
+
+  <ol>
+    <li><strong>Make the bug observable.</strong> A script that logs state changes
+    beats any amount of guessing.</li>
+    <li><strong>Let the data pick the theory.</strong> "Same seconds as the video"
+    came from the log, not from intuition.</li>
+    <li><strong>One fix, one reboot test.</strong> Never stack fixes — you won't
+    know which one mattered.</li>
+    <li><strong>Keep the undo.</strong> Every change got a revert note before it
+    was made.</li>
+  </ol>
+
+  <p>That's vibe coding working as intended: the agent types at machine speed,
+  the human supplies the suspicion.</p>
+
+  <div class="cta">
+    Enjoyed this? The <a href="../about.html">about page</a> lists the tools and
+    skills that came out of this workshop — free editions included.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

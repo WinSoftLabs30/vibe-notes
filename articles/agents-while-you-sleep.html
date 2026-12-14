@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making agents work while you sleep — Vibe Notes</title>
+<meta name="description" content="Watchers, scheduled jobs, and daily digests: how to set up agents and scripts that do chores on a schedule instead of on demand.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Making agents work while you sleep</h1>
+  <p class="meta">2026-12-08 · intermediate</p>
+
+  <p>The default way to use an AI agent is renting a brilliant employee by the
+  minute: ask, wait, receive. There's a better arrangement for the boring, repeating
+  stuff — <strong>turn the work into a watcher or a schedule, and let the machine
+  mind the store.</strong></p>
+
+  <h2>Two shapes of unattended work</h2>
+  <p><strong>The watcher:</strong> a small script that runs constantly and only
+  speaks when something changes. My favourite example is real: a taskbar monitor on
+  my machine takes a reading every two seconds and logs <em>only state changes</em> —
+  so a week of surveillance fits in a few dozen lines of log, and the pattern
+  jumps out. (Full story in
+  <a href="debugging-with-agents.html">the case study</a>.)</p>
+
+  <p><strong>The schedule:</strong> a job that runs at fixed times and delivers a
+  result — nightly builds, morning reports, a daily digest email. The rule that
+  keeps it from being noise: <strong>the output must be one screen.</strong> A
+  digest nobody reads is a diary, not a report.</p>
+
+  <h2>Design rules for unattended work</h2>
+  <ol>
+    <li><strong>Fail loudly, recover politely.</strong> A watcher that crashes at
+    3am and stays dead until you notice is worse than no watcher. Have it restart
+    itself and log that it did.</li>
+    <li><strong>Cooldowns on self-healing.</strong> If the script fixes a problem by
+    restarting something, give it a cooldown — an aggressive fixer can turn one
+    glitch into a reboot loop.</li>
+    <li><strong>Observation before action.</strong> First version: log only. Let it
+    watch for days before you allow it to change anything. Trust is earned per
+    action, not per script.</li>
+    <li><strong>Every action has an undo.</strong> Written down, before the first
+    run. Unattended + irreversible is how mornings get exciting.</li>
+  </ol>
+
+  <h2>Where agents fit</h2>
+  <p>The script doesn't need AI in the loop every run — it needs AI <em>once</em>,
+  to be written well, and occasionally, to interpret what the log means. The cheap
+  division of labour: a plain script watches (pennies per week), and when something
+  interesting lands in the log, you bring the interesting part to the agent and ask
+  "what is this telling me?" Detection is a cron job. Diagnosis is a conversation.</p>
+
+  <p>Once a pipeline like this exists, you'll find it quietly becomes infrastructure
+  — the watcher that was born to debug your taskbar now guards three other things,
+  and nobody remembers hiring it. That's the point.</p>
+
+  <div class="cta">
+    This is the mindset behind my "nightly agent janitor" idea — chores overnight,
+    a clean queue in the morning. It's on the product list from my workshop; see
+    <a href="../about.html">about</a> for what's built so far.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

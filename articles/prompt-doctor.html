@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Doctor: fix the prompt before you send it — Vibe Notes</title>
+<meta name="description" content="Most bad AI answers are bad prompts in disguise. A checklist for upgrading a prompt before you send it — and a free tool that does it for you.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Prompt Doctor: fix the prompt before you send it</h1>
+  <p class="meta">2026-12-08 · practical</p>
+
+  <p>Most disappointing AI answers are misdiagnosed. The model didn't fail — the
+  prompt was a riddle. "Make it better" is not a task, it's a horoscope. The fix
+  costs one minute: run the prompt through a checklist before sending it.</p>
+
+  <h2>The checklist</h2>
+  <p>Five things every working prompt has. Yours is probably missing two:</p>
+
+  <ol>
+    <li><strong>A verb and a target.</strong> "Write a function that X" — not "X?"</li>
+    <li><strong>Where it happens.</strong> File path, project, or "from scratch."
+    Agents can't read minds, only folders.</li>
+    <li><strong>What done looks like.</strong> "Runs with no errors and these tests
+    pass" beats "good."</li>
+    <li><strong>Constraints.</strong> No new dependencies, keep it under N lines,
+    match the existing style. Unstated constraints become disappointments.</li>
+    <li><strong>One ask.</strong> Three tasks in one prompt get three half-jobs.
+    Split them.</li>
+  </ol>
+
+  <h2>Before and after</h2>
+  <pre><code>Before: "the login is broken fix it"
+
+After:  "In src/login.ts, the submit handler
+        crashes when the email field is empty
+        (see error below). Fix it so empty input
+        shows the existing 'email required'
+        message instead. Don't add dependencies.
+        Run the auth tests and show the output."</code></pre>
+
+  <p>Same model, same bug. The second prompt gets a fix on the first try because it
+  answers the questions the model would otherwise have to guess.</p>
+
+  <h2>The other direction: decoding replies</h2>
+  <p>The mirror problem is agent jargon coming back at you — "I've refactored the
+  hydration boundary, mind the SSR guard." A good reply-decoder turns that into
+  "your app may crash when a page loads; here's why, in words." You're allowed to
+  demand plain language. Try ending a session with: <em>"Explain what you just did
+  like I'm smart but tired."</em></p>
+
+  <h2>The tool</h2>
+  <p>I packaged this checklist as a free tool called <strong>Prompt Doctor</strong> —
+  rough prompt in, scored and completed prompt out; jargon reply in, plain words
+  out. It runs as a paste-in web page, a CLI, and an agent skill. The free edition
+  lives on skills.sh — links on the <a href="../about.html">about page</a>.</p>
+
+  <div class="cta">
+    The prompt is the cheapest thing to fix in your stack — no code changed, no
+    deploy, one minute. Related: <a href="token-costs-explained.html">why long
+    sessions cost more</a> — because a bloated prompt is also an expensive one.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

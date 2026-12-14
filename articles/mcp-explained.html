@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP explained like USB ports — Vibe Notes</title>
+<meta name="description" content="MCP servers are how AI agents get hands beyond your files. A plain-words tour of what they are and which ones are worth connecting.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>MCP explained like USB ports</h1>
+  <p class="meta">2026-12-08 · beginner</p>
+
+  <p>Every AI coding tool now has a tab with a long list of "MCP servers" — GitHub,
+  Notion, Figma, Sentry... It looks intimidating. It's actually one idea wearing a
+  suit.</p>
+
+  <h2>The one idea</h2>
+  <p><strong>MCP is a standard plug that lets an agent borrow tools from other
+  apps.</strong> Out of the box, your coding agent can only see your files. It's a
+  brilliant mechanic locked in a room with the car but no service history. MCP is the
+  door you open to pass the manuals through.</p>
+
+  <p>Concretely: connect the GitHub server, and the agent can read your repo's issues
+  and open pull requests. Connect Notion and it can read your project docs. Connect
+  Sentry (error tracking) and it can see what's actually crashing for real users —
+  not just what compiles on your machine.</p>
+
+  <h2>Why a standard matters</h2>
+  <p>Before MCP, every integration was bespoke: a custom plugin per tool per app,
+  maintained by volunteers, rotting in six months. MCP made the plug universal —
+  one spec, any tool, any agent. Same reason USB won: the port doesn't care what
+  you plug into it.</p>
+
+  <h2>Which ones are worth it</h2>
+  <p>The trap is connecting everything because the list is right there. Every
+  connection feeds the agent more context and asks more of your attention. My rule:</p>
+
+  <pre><code>Connect what you actually use.
+Skip what you might someday use.</code></pre>
+
+  <p>For a solo dev doing real work, the shortlist that earns its keep:</p>
+
+  <ul>
+    <li><strong>GitHub</strong> — issues and PRs, the core loop</li>
+    <li><strong>docs lookup (Context7-style)</strong> — current library docs instead
+    of the model's stale memory</li>
+    <li><strong>error tracking</strong> — only once something is deployed</li>
+    <li><strong>a docs/wiki tool</strong> — if your specs actually live in one</li>
+  </ul>
+
+  <p>Everything else is a toy until a task demands it. You'll know, because you'll
+  catch yourself copy-pasting between a browser tab and the agent. That friction
+  <em>is</em> the signal.</p>
+
+  <h2>The mental model that sticks</h2>
+  <p>Files = what the agent knows. MCP = what it can <em>touch</em>. The jump from
+  "it wrote me a fix" to "it opened the PR, ran the checks, and updated the ticket"
+  is entirely made of MCP plugs.</p>
+
+  <div class="cta">
+    Next step: see it in practice in
+    <a href="debugging-with-agents.html">the vanishing taskbar icons case study</a> —
+    three agents, one real Windows bug, zero mercy.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

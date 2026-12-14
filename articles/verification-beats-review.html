@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification beats review — Vibe Notes</title>
+<meta name="description" content="Never accept 'done' from an AI agent — accept proof. How to demand receipts: test output, build logs, and rendered pages.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Verification beats review: tests as receipts</h1>
+  <p class="meta">2026-12-08 · beginner</p>
+
+  <p>An agent says "done." A human reviewer reads the diff and nods. Neither of those
+  is knowledge. <strong>The only thing that counts is something that ran and passed
+  while you watched.</strong></p>
+
+  <h2>Claims vs facts</h2>
+  <p>"I added the validation" is a claim. "I added the validation, ran the test suite,
+  47 passed 0 failed — output above" is a fact. The difference matters more with AI
+  than with humans, because an agent has zero embarrassment about saying done when
+  it isn't. It's not lying. It genuinely believes itself. Believe the output, not
+  the belief.</p>
+
+  <p>Same rule for code review, by the way. Reading code catches style problems.
+  Running it catches real ones. When a reviewer's claim and a test result disagree,
+  the test wins every time. Two opinions are worth less than one result.</p>
+
+  <h2>The receipt hierarchy</h2>
+  <p>From weakest to strongest — collect the strongest you can get:</p>
+
+  <ol>
+    <li><strong>"Done."</strong> Worth nothing.</li>
+    <li><strong>"I checked it."</strong> Worth a little. Checked <em>how</em>?</li>
+    <li><strong>Test output on your screen.</strong> Real. The agent shouldn't just
+    run the tests — the run should end in <em>your</em> terminal, not in its summary.</li>
+    <li><strong>Rendered page / running app.</strong> Strongest. Click the button
+    yourself. For anything user-facing, this is the receipt.</li>
+  </ol>
+
+  <h2>Make it a standing rule</h2>
+  <p>Put it in your project's instruction file once:</p>
+
+  <pre><code>Definition of done: code changed + check run + output reported.
+Never claim it works without evidence.
+If a check couldn't run, say exactly which and why.</code></pre>
+
+  <p>After that, every agent in every future session follows it without you
+  repeating yourself. One paragraph, written once, buys a lifetime of receipts.</p>
+
+  <h2>The honest corner</h2>
+  <p>Sometimes verification is impossible — a design change you can only eyeball, a
+  fix for a bug you can't reproduce on demand. Fine. But then say so, out loud:
+  "verified by eye only." Undisclosed uncertainty is how disasters ship. Disclosed
+  uncertainty is just... Tuesday.</p>
+
+  <div class="cta">
+    That instruction file has a name and a whole article:
+    <a href="agents-md.html">AGENTS.md — teach your agent once, save it forever</a>.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

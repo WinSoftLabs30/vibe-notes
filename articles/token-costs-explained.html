@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why long AI sessions get expensive — Vibe Notes</title>
+<meta name="description" content="AI pricing charges per token, and long chats re-read their own history every message. Cache, context, and the bill — in plain words.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Why long AI sessions get expensive</h1>
+  <p class="meta">2026-12-08 · intermediate</p>
+
+  <p>AI pricing feels random until you learn one mechanic: <strong>you pay per
+  token, and every message re-sends the whole conversation.</strong> Once that
+  clicks, every weird invoice makes sense.</p>
+
+  <h2>The replay bill</h2>
+  <p>A token is roughly four characters — the model's bite-size unit of text. When
+  you send message #50 in a long chat, the model doesn't just read message #50. It
+  reads the entire history again: all 49 earlier messages, plus your files, plus its
+  own earlier replies. Your one-line question can quietly carry a hundred thousand
+  tokens of baggage.</p>
+
+  <p>Analogy: every time you add a sentence to a group chat, the group re-reads the
+  entire chat out loud before answering. Message one is cheap. Message fifty is a
+  choir rehearsal.</p>
+
+  <h2>Cache: the discount with a schedule</h2>
+  <p>Providers know about the replay problem, so they offer a cache: re-reading
+  conversation content the model saw very recently costs a fraction of the normal
+  price. That's the good news. The catch: the discount only applies to content that
+  hasn't changed since last turn. Which is exactly why the "long sessions are
+  expensive" advice doubles as money advice:</p>
+
+  <ul>
+    <li><strong>Short sessions</strong> replay little history — cheap by design.</li>
+    <li><strong>Editing files mid-chat</strong> invalidates the cached copies — you
+    re-pay full price for the new version.</li>
+    <li><strong>Huge files in context</strong> cost on every single turn, even
+    untouched ones. Read only what you need, when you need it.</li>
+  </ul>
+
+  <h2>The audit habit</h2>
+  <p>Most AI coding tools show usage stats somewhere. Look at them once per project:
+  if input tokens dwarf output tokens 50-to-1, you're paying a choir to answer
+  whispers. The fixes are boring and effective:</p>
+
+  <ol>
+    <li>Fresh session per task (<a href="one-task-per-session.html">explained here</a>).</li>
+    <li>Point the agent at the two files that matter instead of "the whole repo."</li>
+    <li>Never paste logs or generated files into chat — point at paths instead.</li>
+  </ol>
+
+  <p>None of this makes the model smarter. It just stops you paying for the same
+  text a hundred times — which, if you code with AI daily, is the difference between
+  a hobby bill and a phone bill.</p>
+
+  <div class="cta">
+    Related tool from my workshop: a prompt improver that trims fat before it ever
+    reaches the model — see
+    <a href="prompt-doctor.html">Prompt Doctor: fix the prompt before you send it</a>.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md: teach your agent once — Vibe Notes</title>
+<meta name="description" content="The instruction file your AI agent reads before every session. What goes in it, what stays out, and why it beats explaining yourself daily.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Vibe Notes" href="../feed.xml">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">vibe-notes</a>
+  <nav>
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+  </nav>
+</header>
+
+<main>
+  <h1>AGENTS.md: teach your agent once, save it forever</h1>
+  <p class="meta">2026-12-08 · intermediate</p>
+
+  <p>Every session, your agent starts with amnesia. AGENTS.md is the cure: a plain
+  text file in the project folder that the agent reads <em>before</em> doing anything.
+  Think of it as the sticky note on the monitor of a very talented intern with
+  goldfish memory.</p>
+
+  <h2>What goes in it</h2>
+  <p>Not everything — the stuff you'd otherwise repeat every session:</p>
+
+  <ul>
+    <li><strong>Rules of the house.</strong> "Run the tests before claiming done."
+    "Ask before deleting anything." "No new dependencies without asking."</li>
+    <li><strong>Facts of the house.</strong> Where things live, which commands build
+    and test, which folders are generated and should never be hand-edited.</li>
+    <li><strong>Decisions, dated.</strong> "2026-12-08 — we chose plain HTML over a
+    framework, because the site must deploy anywhere with zero build." A dated line
+    is a decision with a receipt.</li>
+  </ul>
+
+  <h2>What stays out</h2>
+  <p><strong>Secrets, always.</strong> No API keys, tokens, passwords — the file is
+  committed to git, and git remembers everything forever.</p>
+
+  <p>Also out: essays. The file competes for the agent's attention with your actual
+  code. A short, sharp AGENTS.md beats a novel — if everything is important, nothing
+  is. Mine stays under a few dozen lines per project, and old lines get pruned when
+  they stop being true.</p>
+
+  <h2>The trick nobody mentions: layers</h2>
+  <p>You can have a global one — rules true for every project on your machine — and
+  a per-project one that adds or overrides. When they disagree, <strong>the project
+  file wins if it states a reason and a date.</strong> That's not bureaucracy; it's
+  how you keep global defaults from silently sabotaging one weird project.</p>
+
+  <h2>The two commands of the culture</h2>
+  <p>Two habits make the file earn its keep:</p>
+
+  <ul>
+    <li><strong>Write it when you learn it.</strong> Every time you correct the same
+    mistake twice, that correction becomes one line in AGENTS.md. The second
+    correction is the last one.</li>
+    <li><strong>Fix wrong lines, don't work around them.</strong> If a line in the
+    file is stale, say so and fix the line. A workaround next to a wrong rule is a
+    time bomb with a bow on it.</li>
+  </ul>
+
+  <p>After a month, the file becomes your project's autobiography — and every new
+  session starts already knowing you.</p>
+
+  <div class="cta">
+    Used by <a href="verification-beats-review.html">the receipts rule</a> and
+    <a href="one-task-per-session.html">the one-task rule</a> from earlier — the
+    instruction file is where habits stop being habits and become law.
+  </div>
+
+  <!-- AD-SLOT: article footer unit -->
+</main>
+
+<footer class="site">
+  vibe-notes · <a href="../index.html">more posts</a>
+</footer>
+</body>
+</html>
